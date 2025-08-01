@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusGuard - Pomodoro Focus Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./images/icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>FocusGuard</h1>
+            <p class="subtitle">Boost your productivity with intelligent Pomodoro tracking and distraction detection</p>
+        </header>
+
+        <div class="main-grid">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-clock"></i> Focus Timer</h2>
+                
+                <div class="session-type work-session">Work Session</div>
+                
+                <div class="timer-container">
+                    <div class="timer-circle" id="timerCircle">
+                        <div class="timer-progress work-progress" id="timerProgress"></div>
+                        <div class="timer-display" id="timerDisplay">25:00</div>
+                    </div>
+                </div>
+                
+                <div class="timer-label" id="timerLabel">Work Session</div>
+                
+                <div class="controls">
+                    <button class="btn btn-primary" id="startBtn">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="btn btn-outline" id="pauseBtn">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="btn btn-outline" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                
+                <div class="timer-selector">
+                    <label for="customTimerSelect">Select Timer Duration:</label>
+                    <select class="btn btn-secondary" id="customTimerSelect">
+                        <option value="60">1 Minute</option>
+                        <option value="300">5 Minutes</option>
+                        <option value="600">10 Minutes</option>
+                        <option value="900">15 Minutes</option>
+                        <option value="1200">20 Minutes</option>
+                        <option value="1500" selected>25 Minutes</option>
+                        <option value="1800">30 Minutes</option>
+                        <option value="3600">1 Hour</option>
+                    </select>
+                </div>
+                
+                <div class="task-input-container">
+                    <input type="text" class="task-input" id="taskInput" placeholder="What are you working on?">
+                    <button class="btn btn-secondary" id="setTaskBtn">
+                        <i class="fas fa-check"></i> Set Task
+                    </button>
+                </div>
+                
+                <div class="task-display">
+                    <div class="current-task" id="currentTask">No task set</div>
+                    <div class="task-status" id="taskStatus">
+                        <i class="fas fa-circle"></i> Not started
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-chart-line"></i> Focus Analytics</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value focus-score" id="focusScore">85%</div>
+                        <div class="stat-label">Focus Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value sessions-completed" id="sessionsCompleted">4</div>
+                        <div class="stat-label">Sessions Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value focus-streak" id="focusStreak">3</div>
+                        <div class="stat-label">Focus Streak</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value productive-time" id="productiveTime">1:40</div>
+                        <div class="stat-label">Productive Time</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="focusChart"></canvas>
+                </div>
+                
+                <h3 class="card-title" style="margin-top: 30px;"><i class="fas fa-history"></i> Task History</h3>
+                <div class="task-history" id="taskHistory">
+                    <!-- Task history items will be added here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="notification" id="notification">
+            <div class="notification-content">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="notification-text" id="notificationText">
+                    Welcome back! You were away for 2 minutes.
+                </div>
+                <button class="notification-close" id="notificationClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="particles" id="particles"></div>
+        
+        <div class="alarm-modal" id="alarmModal">
+            <div class="alarm-content">
+                <div class="alarm-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h2 class="alarm-title" id="alarmTitle">Session Complete!</h2>
+                <p class="alarm-message" id="alarmMessage">Time to take a break</p>
+                <button class="btn btn-primary" id="dismissAlarmBtn">
+                    <i class="fas fa-check"></i> Dismiss
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="./app.js"></script>
+</body>
+</html>
